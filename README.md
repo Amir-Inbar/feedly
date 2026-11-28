@@ -1,72 +1,47 @@
-# Welcome to Feedly!
+# Feedly
 
-![image](https://github.com/user-attachments/assets/34a34e27-de91-489e-a0ca-8f3d5a691689)
+[![CI](https://github.com/Amir-Inbar/feedly/actions/workflows/ci.yml/badge.svg)](https://github.com/Amir-Inbar/feedly/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-### Feed UI Features
+A social-feed UI with infinite scrolling, likes and view (impression) tracking,
+built as a frontend take-home exercise against a provided feed API.
 
-- **Infinite Scrolling:** Load the next 6 items as the user reaches the bottom of the feed with 1000ms debounce.
-- **Feed Content:** Presenting post details
-- **Like Button:**
-    - Users can like/unlike posts.
-    - The button icon updates based on the current state.
-    - Total likes update when liked/unliked.
-- **Impression Tracking:** Send a GET request every time a feed item is viewed.
+![Feedly screenshot](https://github.com/user-attachments/assets/34a34e27-de91-489e-a0ca-8f3d5a691689)
 
---- 
+## What it does
 
-### Technologies
+- **Infinite scroll:** loads 6 posts per page from `hw/feed.json?skip=&limit=`,
+  with a 1000 ms debounce on page changes so fast scrolling doesn't flood the API.
+- **Posts:** author header, text, image grid, and like/comment counts.
+- **Likes:** toggling a like updates the icon and the like count right away
+  (client-side state in a Zustand store).
+- **Impression tracking:** an `IntersectionObserver` (50% visibility) sends one
+  request per post as it comes into view.
 
-- [ReactJS](https://reactjs.org)
-- [Vite](https://vitejs.dev)
-- [TypeScript](https://www.typescriptlang.org)
-- [Tailwind CSS](https://tailwindcss.com/)
-- [Redux Toolkit](https://redux-toolkit.js.org/)
-- [react-fb-image-video-grid](https://www.npmjs.com/package/react-fb-image-video-grid)
-- [Zustand](https://github.com/pmndrs/zustand)
-- [Framer Motion](https://www.framer.com/motion/)
-- [React Infinite Scroll](https://www.npmjs.com/package/react-infinite-scroll-component)
-- [@Iconify React](https://github.com/iconify/react)
-- [ESLint](https://eslint.org)
+## How it's built
 
-## Installation
+| Concern | Choice |
+|---|---|
+| Data fetching and caching | RTK Query (`src/store/api/feedApi.ts`) |
+| Local UI state (posts, likes) | Zustand (`src/store/actions/feed.ts`) |
+| Paging | `useInfiniteScroll` hook + `react-infinite-scroll-component` |
+| View tracking | `IntersectionObserver` in `Feed.tsx` |
+| UI | React 18, TypeScript, Tailwind CSS, Framer Motion, Iconify |
+| Tooling | Vite, ESLint, Prettier, pnpm |
 
-To run this application locally, follow these steps:
+## Run locally
 
-1. Clone the repository:
+```bash
+pnpm install
+echo "VITE_API_HOST=<feed API base URL>" > .env
+pnpm dev            # http://localhost:3000
+```
 
-   ```bash
-   git clone https://github.com/Amir-Inbar/feedly.git
-   ```
+Other scripts: `pnpm lint`, `pnpm typecheck`, `pnpm build`, `pnpm preview`.
 
-2. Access the project
+The app needs the exercise's feed API at `VITE_API_HOST`. It doesn't include a
+backend or mock data.
 
-   ```bash
-   cd feedly
+## License
 
-   ```
-
-3. Install Frontend dependencies
-
-   ```bash
-    pnpm install
-
-   ```
-
-4. Create .env file with your VITE_API_HOST
-
-   ```bash
-    VITE_API_HOST=http://localhost:3000
-   ```
-
-5. Start the Frontend development server
-
-   ```bash
-   pnpm run dev
-
-   ```
-
-6. The Frontend will run on http://localhost:3000
-
-## Authors
-
-- [@Amir-Inbar](https://github.com/Amir-Inbar)
+[MIT](LICENSE)
