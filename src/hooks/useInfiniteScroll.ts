@@ -6,7 +6,7 @@ import useDebounce from './useDebounce';
 const useInfiniteScroll = () => {
   const [skip, setSkip] = useState(0);
   const [endOfFeed, setEndOfFeed] = useState(false);
-  const debouncedSkip = useDebounce(skip, 1000); // Debounce for 500ms
+  const debouncedSkip = useDebounce(skip, 1000); // Debounce for 1000ms
   const { data: response, isFetching, isSuccess } = useFetchFeedQuery(debouncedSkip);
   const { setPosts } = useFeedStore();
 
