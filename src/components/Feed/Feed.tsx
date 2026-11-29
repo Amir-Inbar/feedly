@@ -23,7 +23,7 @@ const Feed: React.FC = () => {
         postImpression({ postId });
       }
     });
-  }, []);
+  }, [postImpression]);
 
   useEffect(() => {
     observer.current = new IntersectionObserver(handleIntersection, { threshold: 0.5 });
